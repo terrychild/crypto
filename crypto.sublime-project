@@ -21,8 +21,7 @@
 			"working_dir": "$project_path",
 			"cmd": ["make"],
 
-			"variants":
-			
+			"variants":			
 			[
 				{
 					"name": "run",

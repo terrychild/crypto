@@ -2,7 +2,6 @@
 #include <string.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <limits.h>
 
 void* allocate(void* data, size_t size) {
 	void* new_data = realloc(data, size);
@@ -103,10 +102,4 @@ uint8_t sbit8(uint8_t value, unsigned int bit, bool set) {
 	} else {
 		return value & ~mask;
 	}
-}
-
-uint8_t rotl8(uint8_t value, unsigned int count) {
-	const unsigned int mask = CHAR_BIT * sizeof(value) - 1;
-	count &= mask;
-	return (value << count) | (value >> (-count & mask));
 }

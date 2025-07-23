@@ -23,12 +23,12 @@ INC_ARGS := $(addprefix -I,$(INC))
 VERSION := $(BUILD)"/tmp/version.o"
 
 # short cuts
-.PHONY: build run trace clean
+.PHONY: build run debug clean
 build: $(BUILD)/$(TARGET)
 run: build
 	@$(BUILD)/$(TARGET) $(RUN_ARGS)
-trace: build
-	@$(BUILD)/$(TARGET) -v $(RUN_ARGS)
+debug: build
+	@$(BUILD)/$(TARGET) -debug $(RUN_ARGS)
 clean:
 	@rm -r $(BUILD)
 

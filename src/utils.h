@@ -22,9 +22,4 @@ uint8_t sbit8(uint8_t value, unsigned int bit, bool set);
 		default: sbit8	\
 	)(value, bit, set)
 
-uint8_t rotl8(uint8_t value, unsigned int count);
-#define rotl(value, count) _Generic((value),	\
-		default: rotl8	\
-	)(value, count)
-
 #endif

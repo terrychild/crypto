@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdio.h>
 
+#include "bit.h"
 #include "utils.h"
 
 // Perform AES multiplication, i.e. polynomial multiplication in the field
@@ -88,7 +89,7 @@ static void compute_sbox() {
 	uint8_t value = 0;	
 	do {
 		uint8_t inverse = aes_inverse(++value);
-		forward_sbox[value] = inverse ^ rotl(inverse, 1) ^ rotl(inverse, 2) ^ rotl(inverse, 3) ^ rotl(inverse, 4) ^ 0x63;
+		forward_sbox[value] = inverse ^ rotl8(inverse, 1) ^ rotl8(inverse, 2) ^ rotl8(inverse, 3) ^ rotl8(inverse, 4) ^ 0x63;
 		inverse_sbox[forward_sbox[value]] = value;
 	} while (value != 255);
 }
